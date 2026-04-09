@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de XP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="glass-card">
+            <h1 class="title">XP do Jogador</h1>
+            <div class="score-container">
+                <span id="score">0</span>
+                <small>PTS</small>
+            </div>
+            
+            <div class="button-group">
+                <button class="btn btn-minus" onclick="updateXP(-5)">- 5 XP</button>
+                <button class="btn btn-plus" onclick="updateXP(10)">+ 10 XP</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentXP = 0;
+        const scoreElement = document.getElementById('score');
+
+        function updateXP(value) {
+            currentXP += value;
+            if (currentXP < 0) currentXP = 0;
+            scoreElement.innerText = currentXP;
+
+            scoreElement.classList.remove('pulse');
+            void scoreElement.offsetWidth; 
+            scoreElement.classList.add('pulse');
+        }
+    </script>
+</body>
+</html>
